@@ -28,7 +28,7 @@ Was sonst über die Zielplattform bekannt ist, stammt aus Gesprächen, nicht aus
 Lokale Entwicklungsplattform `cfk8s-platform` (gemessen am 2026-11-21, `cf marketplace`):
 - `cnpg-postgresql` (PostgreSQL, CloudNativePG) – wird genutzt
 - `rabbitmq-cluster` – ersetzt Redis als Celery-Broker
-- **kein Redis, kein S3.** Cache und Sessions liegen deshalb in der Datenbank, Uploads im flüchtigen Dateisystem. `cf/settings.py` schaltet bei einer Redis- oder S3-Bindung automatisch um; der S3-Zweig ist gegen keine echte Bindung gemessen.
+- **kein Redis, kein S3.** Cache und Sessions liegen deshalb in der Datenbank, Uploads im flüchtigen Dateisystem. `cf/settings.py` schaltet bei einer Redis- oder S3-Bindung automatisch um; der S3-Zweig ist lokal gegen versitygw gemessen (`make -f cf/Makefile s3-dev`), nicht gegen das S3-Angebot einer Zielplattform.
 - Gebaut wird mit Cloud Native Buildpacks (`lifecycle: cnb`, `paketobuildpacks/python`). Die Plattform braucht dafür 8 GB Staging-Platte: `make cf-staging-disk` in `cfk8s-platform`. Der klassische `python_buildpack` (`make cf-buildpack-python`) bleibt als Rückfall.
 - `collectstatic` läuft lokal in `make -f cf/Makefile assets`, nicht beim Staging; `staticfiles/` wird mitgepusht, `node_modules/` nicht.
 
@@ -42,7 +42,7 @@ Der Stand steht in `cf/README.md` (Dienste, erster Start, Messungen, Betrieb). W
 - `cf/manifest.yml` führt `wger-web`, `wger-worker`, `wger-beat` mit Healthcheck und Bindungen; Migrationen laufen als Task (`make -f cf/Makefile init`).
 - Zwei Schalter im Makefile: `VARIANT=cnb|buildpack` (Bauweise) und `DETECTOR=lingua|llm` (Spracherkennung). `requirements.txt` zeigt auf die erzeugte `cf/requirements.active.txt`.
 
-Offen: S3-Zweig ungetestet, E-Mail ungeklärt, Beat nur kurz beobachtet, Heroku-CNB als Größenhebel nicht gemessen, und alles unter „Zielplattform" oben. Einzelheiten in `cf/README.md`, Abschnitt „Offen".
+Offen: S3 nur lokal gegen versitygw gemessen, E-Mail ungeklärt, Beat nur kurz beobachtet, Heroku-CNB als Größenhebel nicht gemessen, und alles unter „Zielplattform" oben. Einzelheiten in `cf/README.md`, Abschnitt „Offen".
 
 ## Ressourcen beim Start (gemessen 2026-11-21, cfk8s-platform)
 
